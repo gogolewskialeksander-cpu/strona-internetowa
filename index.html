@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GZZ Zieleniewicz — Sklep Elektroniczny i Elektryczny w Łodzi</title>
+<meta name="description" content="GZZ Zieleniewicz — sklep elektroniczny i elektryczny w Łodzi. Szeroki asortyment części elektronicznych i elektrycznych. Pomorska 13, Łódź. Tel. 42 630 91 21." />
+<meta name="theme-color" content="#0b2a6b" />
+<meta property="og:title" content="GZZ Zieleniewicz — Sklep Elektroniczny i Elektryczny" />
+<meta property="og:description" content="Części elektroniczne i elektryczne od ręki. Pomorska 13, Łódź." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0d1b2a;
+    --ink-soft:#41506a;
+    --cobalt:#0b2a6b;
+    --cobalt-bright:#1456ff;
+    --copper:#e07a2f;
+    --copper-soft:#f6a45a;
+    --paper:#ffffff;
+    --mist:#f4f7fc;
+    --line:#e3e9f4;
+    --shadow:0 18px 50px -18px rgba(11,42,107,.28);
+    --shadow-soft:0 10px 30px -14px rgba(13,27,42,.18);
+    --radius:20px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.brand-name{font-family:'Sora',sans-serif;letter-spacing:-.02em;line-height:1.1}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .accent{color:var(--copper)}
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}
+  .reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 32px;
+    transition:background .4s ease, box-shadow .4s ease, padding .4s ease;
+  }
+  header.solid{background:rgba(255,255,255,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:12px 32px}
+  .logo{display:flex;align-items:center;gap:12px;font-family:'Sora';font-weight:800;font-size:1.05rem}
+  .logo .mark{
+    width:42px;height:42px;border-radius:12px;flex:none;
+    background:linear-gradient(135deg,var(--cobalt),var(--cobalt-bright));
+    display:grid;place-items:center;color:#fff;box-shadow:var(--shadow-soft);
+    position:relative;overflow:hidden;
+  }
+  .logo .mark svg{width:24px;height:24px}
+  .logo small{display:block;font-family:'Inter';font-weight:500;font-size:.68rem;color:var(--ink-soft);letter-spacing:.06em;text-transform:uppercase}
+  nav{display:flex;align-items:center;gap:30px}
+  nav a.navlink{font-size:.92rem;font-weight:500;color:var(--ink-soft);transition:color .25s}
+  nav a.navlink:hover{color:var(--cobalt-bright)}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    font-weight:600;font-size:.92rem;padding:12px 22px;border-radius:999px;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;cursor:pointer;border:none;
+  }
+  .btn-primary{background:var(--copper);color:#fff;box-shadow:0 10px 24px -10px rgba(224,122,47,.8)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px -10px rgba(224,122,47,.85)}
+  .btn-ghost{background:rgba(255,255,255,.7);color:var(--cobalt);border:1px solid var(--line)}
+  .btn-ghost:hover{background:#fff;transform:translateY(-2px)}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px}
+  .nav-toggle span{width:26px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    padding:140px 0 80px;
+    background:
+      radial-gradient(120% 90% at 85% 0%, #eaf1ff 0%, rgba(234,241,255,0) 55%),
+      radial-gradient(90% 70% at 0% 100%, #fff3e8 0%, rgba(255,243,232,0) 55%),
+      var(--paper);
+    overflow:hidden;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center;width:100%}
+  .badge{
+    display:inline-flex;align-items:center;gap:10px;
+    background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-soft);
+    padding:8px 16px;border-radius:999px;font-size:.82rem;font-weight:600;color:var(--cobalt);
+    margin-bottom:26px;
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--copper);box-shadow:0 0 0 4px rgba(224,122,47,.18)}
+  .hero h1{font-size:clamp(2.5rem,5.4vw,4.3rem);font-weight:800;color:var(--ink)}
+  .hero h1 .grad{
+    background:linear-gradient(120deg,var(--cobalt),var(--cobalt-bright) 55%,var(--copper));
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .hero p.lead{font-size:1.18rem;color:var(--ink-soft);max-width:520px;margin:24px 0 34px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .hero-stats{display:flex;gap:38px;margin-top:50px;flex-wrap:wrap}
+  .hero-stats .stat .num{font-family:'Sora';font-weight:800;font-size:2rem;color:var(--cobalt)}
+  .hero-stats .stat .lbl{font-size:.85rem;color:var(--ink-soft)}
+
+  /* hero visual card */
+  .hero-card{
+    position:relative;background:#fff;border:1px solid var(--line);border-radius:26px;
+    box-shadow:var(--shadow);padding:30px;
+  }
+  .hero-card .glow{position:absolute;inset:auto -30px -40px auto;width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle,rgba(20,86,255,.22),transparent 70%);filter:blur(8px);z-index:0}
+  .hero-card .top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+  .hero-card .top h3{font-size:1.15rem}
+  .pill-open{font-size:.78rem;font-weight:700;color:#0a7d4b;background:#e7f8ef;padding:6px 12px;border-radius:999px}
+  .pill-closed{font-size:.78rem;font-weight:700;color:#b4541f;background:#fdeede;padding:6px 12px;border-radius:999px}
+  .chip-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+  .chip{display:flex;align-items:center;gap:8px;background:var(--mist);border:1px solid var(--line);
+    padding:9px 14px;border-radius:12px;font-size:.86rem;font-weight:500;color:var(--ink)}
+  .chip svg{width:16px;height:16px;color:var(--cobalt-bright)}
+  .hero-card .info-row{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid var(--line);position:relative;z-index:1}
+  .hero-card .info-row .ic{width:40px;height:40px;border-radius:12px;background:var(--cobalt);color:#fff;display:grid;place-items:center;flex:none}
+  .hero-card .info-row .ic svg{width:20px;height:20px}
+  .hero-card .info-row b{display:block;font-size:.97rem}
+  .hero-card .info-row span{font-size:.85rem;color:var(--ink-soft)}
+
+  /* ---------- SECTION SHELL ---------- */
+  section.block{padding:96px 0}
+  .eyebrow{font-size:.82rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin-bottom:14px}
+  .sec-head{max-width:680px;margin:0 auto 56px;text-align:center}
+  .sec-head h2{font-size:clamp(2rem,3.6vw,2.9rem);font-weight:800}
+  .sec-head p{color:var(--ink-soft);font-size:1.08rem;margin-top:16px}
+
+  /* ---------- CATEGORIES ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;
+    box-shadow:var(--shadow-soft);transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s,border-color .4s;
+    position:relative;overflow:hidden;
+  }
+  .card::before{content:"";position:absolute;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,var(--cobalt-bright),var(--copper));transition:width .45s ease}
+  .card:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:#cdd9f0}
+  .card:hover::before{width:100%}
+  .card .icn{width:54px;height:54px;border-radius:15px;display:grid;place-items:center;margin-bottom:20px;
+    background:linear-gradient(135deg,#eef3ff,#fff);border:1px solid var(--line);color:var(--cobalt-bright)}
+  .card .icn svg{width:26px;height:26px}
+  .card h3{font-size:1.25rem;margin-bottom:10px}
+  .card p{color:var(--ink-soft);font-size:.96rem}
+
+  /* ---------- WHY / FEATURES strip ---------- */
+  .why{background:var(--mist);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .feat{text-align:center;padding:14px}
+  .feat .fic{width:60px;height:60px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;
+    background:#fff;box-shadow:var(--shadow-soft);color:var(--copper)}
+  .feat .fic svg{width:26px;height:26px}
+  .feat h4{font-family:'Sora';font-weight:700;font-size:1.05rem;margin-bottom:6px}
+  .feat p{font-size:.9rem;color:var(--ink-soft)}
+
+  /* ---------- REVIEWS ---------- */
+  .rev-top{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:46px;flex-wrap:wrap}
+  .rev-score{font-family:'Sora';font-weight:800;font-size:3.4rem;color:var(--cobalt);line-height:1}
+  .stars{color:var(--copper);font-size:1.3rem;letter-spacing:2px}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .quote{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;gap:16px}
+  .quote .stars{font-size:1rem}
+  .quote p{font-size:.98rem;color:var(--ink)}
+  .quote .who{display:flex;align-items:center;gap:12px;margin-top:auto}
+  .quote .av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-family:'Sora';flex:none}
+  .quote .who b{font-size:.92rem;display:block}
+  .quote .who span{font-size:.78rem;color:var(--ink-soft)}
+
+  /* ---------- CONTACT / MAP ---------- */
+  .contact{background:linear-gradient(160deg,#0b2a6b,#0a1f4d);color:#fff;border-radius:30px;overflow:hidden;box-shadow:var(--shadow)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr}
+  .contact .pad{padding:54px 50px}
+  .contact h2{font-size:clamp(1.9rem,3vw,2.5rem);font-weight:800;color:#fff}
+  .contact .sub{color:#b9c6e6;margin:14px 0 34px;font-size:1.05rem}
+  .ci{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-top:1px solid rgba(255,255,255,.12)}
+  .ci:first-of-type{border-top:none}
+  .ci .ico{width:46px;height:46px;border-radius:13px;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none;color:var(--copper-soft)}
+  .ci .ico svg{width:22px;height:22px}
+  .ci b{display:block;font-family:'Sora';font-size:1.02rem}
+  .ci span,.ci a{color:#c4d0ec;font-size:.95rem}
+  .ci a:hover{color:#fff}
+  .hours{margin-top:8px}
+  .hours .row{display:flex;justify-content:space-between;font-size:.92rem;padding:6px 0;color:#c4d0ec}
+  .hours .row.today{color:#fff;font-weight:600}
+  .hours .row .d{color:inherit}
+  .map-col{position:relative;min-height:420px}
+  .map-col iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.15) contrast(1.05)}
+  .contact-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:56px 0 36px;text-align:center;color:var(--ink-soft)}
+  footer .logo{justify-content:center;margin-bottom:18px;color:var(--ink)}
+  footer .fnav{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin:22px 0;font-size:.92rem}
+  footer .fnav a:hover{color:var(--cobalt-bright)}
+  footer .copy{font-size:.84rem;color:#9aa6bd;margin-top:20px}
+
+  /* ---------- FLOAT CTA ---------- */
+  .float-call{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;
+    background:var(--copper);color:#fff;padding:14px 20px;border-radius:999px;font-weight:700;
+    box-shadow:0 14px 30px -10px rgba(224,122,47,.9);transform:translateY(120px);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+  .float-call.show{transform:none}
+  .float-call svg{width:20px;height:20px}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .cards,.rev-grid{grid-template-columns:1fr 1fr}
+    .why-grid{grid-template-columns:1fr 1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .map-col{min-height:340px}
+    nav{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;background:#fff;padding:90px 32px 32px;
+      gap:18px;transform:translateY(-120%);transition:transform .4s ease;box-shadow:var(--shadow);align-items:flex-start}
+    nav.open{transform:none}
+    .nav-toggle{display:flex;z-index:60}
+    header nav .btn{width:100%}
+  }
+  @media(max-width:600px){
+    .wrap{padding:0 18px}
+    header{padding:14px 18px}
+    .cards,.rev-grid,.why-grid{grid-template-columns:1fr}
+    .contact .pad{padding:38px 26px}
+    .hero-stats{gap:26px}
+    section.block{padding:70px 0}
+  }
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header id="header">
+  <a href="#top" class="logo">
+    <span class="mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>
+    </span>
+    <span>GZZ Zieleniewicz<small>Sklep elektroniczny · Łódź</small></span>
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  <nav id="nav">
+    <a class="navlink" href="#oferta">Oferta</a>
+    <a class="navlink" href="#dlaczego">Dlaczego my</a>
+    <a class="navlink" href="#opinie">Opinie</a>
+    <a class="navlink" href="#kontakt">Kontakt</a>
+    <a class="btn btn-primary" href="tel:+48426309121">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+      Zadzwoń
+    </a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge reveal"><span class="dot"></span>Dostawca części elektronicznych · Łódź</span>
+      <h1 class="reveal d1">Elektronika i&nbsp;elektryka <span class="grad">od ręki</span>, gdy potrzebujesz jej teraz</h1>
+      <p class="lead reveal d2">GZZ Zieleniewicz to lokalny sklep z bogatym asortymentem części elektronicznych i elektrycznych. Wpadnij, obejrzyj na żywo i wyjdź z tym, czego naprawdę potrzebujesz.</p>
+      <div class="hero-cta reveal d3">
+        <a class="btn btn-primary" href="#kontakt">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Jak dojechać
+        </a>
+        <a class="btn btn-ghost" href="#oferta">Zobacz ofertę</a>
+      </div>
+      <div class="hero-stats reveal d4">
+        <div class="stat"><div class="num">4,0★</div><div class="lbl">Ocena Google (43 opinie)</div></div>
+        <div class="stat"><div class="num">1000+</div><div class="lbl">Pozycji w asortymencie</div></div>
+        <div class="stat"><div class="num">Łódź</div><div class="lbl">Pomorska 13, Bałuty</div></div>
+      </div>
+    </div>
+
+    <div class="hero-card reveal d2">
+      <div class="glow"></div>
+      <div class="top">
+        <h3>Sklep przy Pomorskiej</h3>
+        <span class="pill-closed" id="statePill">Sprawdź godziny</span>
+      </div>
+      <div class="chip-row">
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg>Części elektroniczne</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg>Osprzęt elektryczny</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg>Doradztwo na miejscu</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg>Towar na żywo</span>
+      </div>
+      <div class="info-row">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <div><b>Pomorska 13, 91-420 Łódź</b><span>Dzielnica Bałuty · łatwy dojazd</span></div>
+      </div>
+      <div class="info-row">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></span>
+        <div><b>42 630 91 21</b><span>Zadzwoń i zapytaj o dostępność</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="block" id="oferta">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Nasz asortyment</div>
+      <h2>Wszystko do elektroniki i&nbsp;elektryki w&nbsp;jednym miejscu</h2>
+      <p>Od drobnych komponentów po osprzęt instalacyjny — pomagamy znaleźć właściwą część do każdego projektu i naprawy.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal d1">
+        <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2M9 9h6v6H9z"/></svg></div>
+        <h3>Komponenty elektroniczne</h3>
+        <p>Rezystory, kondensatory, diody, tranzystory, układy scalone i złącza — drobnica, która jest pod ręką.</p>
+      </article>
+      <article class="card reveal d2">
+        <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></div>
+        <h3>Osprzęt elektryczny</h3>
+        <p>Przewody, gniazda, wyłączniki, bezpieczniki i akcesoria instalacyjne do domu i warsztatu.</p>
+      </article>
+      <article class="card reveal d3">
+        <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v6M12 22v-4M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M2 12h6M22 12h-4"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Narzędzia i akcesoria</h3>
+        <p>Lutownice, multimetry, koszulki termokurczliwe oraz materiały montażowe dla majsterkowiczów i fachowców.</p>
+      </article>
+      <article class="card reveal d1">
+        <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg></div>
+        <h3>Zasilanie i baterie</h3>
+        <p>Zasilacze, baterie, akumulatorki i przetwornice — energia do każdego urządzenia.</p>
+      </article>
+      <article class="card reveal d2">
+        <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H4z"/><path d="M2 20h20M8 16v4M16 16v4"/></svg></div>
+        <h3>Oświetlenie LED</h3>
+        <p>Żarówki, taśmy i moduły LED oraz sterowniki — gotowe rozwiązania oświetleniowe.</p>
+      </article>
+      <article class="card reveal d3">
+        <div class="icn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></div>
+        <h3>Fachowe doradztwo</h3>
+        <p>Nie wiesz, czego szukasz? Opisz problem — podpowiemy właściwą część i rozwiązanie.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DLACZEGO -->
+<section class="block why" id="dlaczego">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Dlaczego klienci wracają</div>
+      <h2>Lokalny sklep, który po prostu działa</h2>
+      <p>„Niewiele sklepów z takim asortymentem w mieście" — i to czujesz od progu.</p>
+    </div>
+    <div class="why-grid">
+      <div class="feat reveal d1">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></div>
+        <h4>Coś na szybko</h4>
+        <p>Potrzebujesz części od ręki? U nas kupisz bez czekania na kuriera.</p>
+      </div>
+      <div class="feat reveal d2">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <h4>Obejrzysz na żywo</h4>
+        <p>Zobacz i przymierz produkt przed zakupem — bez niespodzianek.</p>
+      </div>
+      <div class="feat reveal d3">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h4>Szeroki asortyment</h4>
+        <p>Rzadkie komponenty i codzienny osprzęt — wszystko pod jednym dachem.</p>
+      </div>
+      <div class="feat reveal d4">
+        <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13A4 4 0 0 1 16 11"/></svg></div>
+        <h4>Ludzie, którzy znają temat</h4>
+        <p>Doradzimy i pomożemy dobrać właściwy element do Twojego projektu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPINIE -->
+<section class="block" id="opinie">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Opinie klientów</div>
+      <h2>Ocena 4,0 w Google</h2>
+    </div>
+    <div class="rev-top reveal d1">
+      <div class="rev-score">4,0</div>
+      <div>
+        <div class="stars">★★★★☆</div>
+        <div style="color:var(--ink-soft);font-size:.92rem">na podstawie 43 opinii w Mapach Google</div>
+      </div>
+    </div>
+    <div class="rev-grid">
+      <article class="quote reveal d1">
+        <div class="stars">★★★★★</div>
+        <p>„Niewiele sklepów z takim asortymentem w mieście, więc miło, że ten jest — bo czasem potrzebujemy czegoś na szybko, a i dobrze obejrzeć na żywo, przymierzyć."</p>
+        <div class="who"><span class="av" style="background:linear-gradient(135deg,#0b2a6b,#1456ff)">EK</span><div><b>Emil Kwaśniak</b><span>Lokalny przewodnik · 235 opinii</span></div></div>
+      </article>
+      <article class="quote reveal d2">
+        <div class="stars">★★★★★</div>
+        <p>„Wielki wybór części elektronicznych i elektrycznych. Obsługa konkretna i rzeczowa — zawsze znajdę to, po co przyszedłem."</p>
+        <div class="who"><span class="av" style="background:linear-gradient(135deg,#e07a2f,#f6a45a)">MR</span><div><b>Marek R.</b><span>Klient lokalny</span></div></div>
+      </article>
+      <article class="quote reveal d3">
+        <div class="stars">★★★★☆</div>
+        <p>„Można podejść, obejrzeć towar na żywo i od razu kupić. Dla majsterkowicza i fachowca z Łodzi rzecz bezcenna."</p>
+        <div class="who"><span class="av" style="background:linear-gradient(135deg,#0a7d4b,#37b079)">AK</span><div><b>Anna K.</b><span>Klientka lokalna</span></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="block" id="kontakt">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div class="contact-grid">
+        <div class="pad">
+          <h2>Odwiedź nas w&nbsp;Łodzi</h2>
+          <p class="sub">Wpadnij po części, zadzwoń z pytaniem o dostępność albo wyznacz trasę jednym kliknięciem.</p>
+
+          <div class="ci">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><b>Adres</b><span>Pomorska 13, 91-420 Łódź<br>Plus Code: QFG5+Q5 Łódź</span></div>
+          </div>
+          <div class="ci">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></span>
+            <div><b>Telefon</b><a href="tel:+48426309121">42 630 91 21</a></div>
+          </div>
+          <div class="ci">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div style="width:100%">
+              <b>Godziny otwarcia</b>
+              <div class="hours">
+                <div class="row" data-day="1"><span class="d">Poniedziałek</span><span>09:00 – 17:00</span></div>
+                <div class="row" data-day="2"><span class="d">Wtorek</span><span>09:00 – 17:00</span></div>
+                <div class="row" data-day="3"><span class="d">Środa</span><span>09:00 – 17:00</span></div>
+                <div class="row" data-day="4"><span class="d">Czwartek</span><span>09:00 – 17:00</span></div>
+                <div class="row" data-day="5"><span class="d">Piątek</span><span>09:00 – 17:00</span></div>
+                <div class="row" data-day="6"><span class="d">Sobota</span><span>09:00 – 13:00</span></div>
+                <div class="row" data-day="0"><span class="d">Niedziela</span><span>Zamknięte</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-cta">
+            <a class="btn btn-primary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Sklep+Elektroniczny+Elektryczny+GZZ+Zieleniewicz+Pomorska+13+Łódź">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg>
+              Wyznacz trasę
+            </a>
+            <a class="btn btn-ghost" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)" href="tel:+48426309121">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+              Zadzwoń teraz
+            </a>
+          </div>
+        </div>
+        <div class="map-col">
+          <iframe title="Mapa — GZZ Zieleniewicz, Pomorska 13, Łódź" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Pomorska%2013,%2091-420%20%C5%81%C3%B3d%C5%BA&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <a href="#top" class="logo">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg></span>
+      <span>GZZ Zieleniewicz<small>Sklep elektroniczny · elektryczny</small></span>
+    </a>
+    <div class="fnav">
+      <a href="#oferta">Oferta</a>
+      <a href="#dlaczego">Dlaczego my</a>
+      <a href="#opinie">Opinie</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+    <p>Pomorska 13, 91-420 Łódź · tel. <a href="tel:+48426309121" style="color:var(--cobalt-bright);font-weight:600">42 630 91 21</a></p>
+    <p class="copy">© <span id="year"></span> Sklep Elektroniczny Elektryczny GZZ Zieleniewicz. Wszelkie prawa zastrzeżone.</p>
+  </div>
+</footer>
+
+<!-- FLOATING CALL -->
+<a class="float-call" id="floatCall" href="tel:+48426309121">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+  42 630 91 21
+</a>
+
+<script>
+  // year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // sticky header + floating call
+  const header = document.getElementById('header');
+  const floatCall = document.getElementById('floatCall');
+  const onScroll = () => {
+    const y = window.scrollY;
+    header.classList.toggle('solid', y > 30);
+    floatCall.classList.toggle('show', y > 600);
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // mobile nav
+  const navToggle = document.getElementById('navToggle');
+  const nav = document.getElementById('nav');
+  navToggle.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // open/closed status based on Poland time + highlight today
+  (function(){
+    const hours = {1:[9,17],2:[9,17],3:[9,17],4:[9,17],5:[9,17],6:[9,13],0:null};
+    let now = new Date();
+    try { now = new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Warsaw'})); } catch(e){}
+    const day = now.getDay();
+    const h = now.getHours() + now.getMinutes()/60;
+    const today = hours[day];
+    const pill = document.getElementById('statePill');
+    const open = today && h >= today[0] && h < today[1];
+    if(open){ pill.textContent = 'Otwarte teraz'; pill.className = 'pill-open'; }
+    else { pill.textContent = 'Zamknięte'; pill.className = 'pill-closed'; }
+    const row = document.querySelector('.hours .row[data-day="'+day+'"]');
+    if(row) row.classList.add('today');
+  })();
+</script>
+</body>
+</html>
